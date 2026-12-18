@@ -1,0 +1,25 @@
+{
+    "config": {
+        "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+        "database.dbname": "app",
+        "database.hostname": "${env:PG_HOST}",
+        "database.password": "${env:PG_CDC_PASSWORD}",
+        "database.port": "5432",
+        "database.user": "${env:PG_CDC_USER}",
+        "decimal.handling.mode": "string",
+        "heartbeat.interval.ms": "30000",
+        "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+        "key.converter.schemas.enable": "false",
+        "plugin.name": "pgoutput",
+        "publication.name": "dbz_publication",
+        "slot.name": "debezium_customers",
+        "snapshot.mode": "initial",
+        "table.include.list": "public.customers",
+        "time.precision.mode": "connect",
+        "tombstones.on.delete": "false",
+        "topic.prefix": "cdc",
+        "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+        "value.converter.schemas.enable": "false"
+    },
+    "name": "customers-cdc"
+}
